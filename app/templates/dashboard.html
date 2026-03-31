@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">My Watchlist</h2>
+        {% if watchlist %}
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Coin</th>
+                            <th>Current Price</th>
+                            <th>24h Change</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for coin in watchlist %}
+                        <tr id="row-{{ coin.id }}">
+                            <td>
+                                <img src="{{ coin.image }}" alt="{{ coin.name }}" width="30" class="me-2">
+                                <strong>{{ coin.name }}</strong> <span class="text-muted text-uppercase small">{{ coin.symbol }}</span>
+                            </td>
+                            <td>${{ "{:,.2f}".format(coin.current_price) }}</td>
+                            <td class="{{ 'text-success' if coin.price_change_percentage_24h > 0 else 'text-danger' }}">
+                                {{ "{:+.2f}%".format(coin.price_change_percentage_24h) }}
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-danger remove-watchlist" 
+                                        data-id="{{ coin.id }}">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning text-center">
+            Your watchlist is empty. Go back to <a href="{{ url_for('main.index') }}">Market</a> to add some!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

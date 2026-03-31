@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Market Overview</h2>
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Coin</th>
+                            <th>Price</th>
+                            <th>24h Change</th>
+                            <th>Market Cap</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for coin in coins %}
+                        <tr>
+                            <td>{{ coin.market_cap_rank }}</td>
+                            <td>
+                                <img src="{{ coin.image }}" alt="{{ coin.name }}" width="30" class="me-2">
+                                <strong>{{ coin.name }}</strong> <span class="text-muted text-uppercase small">{{ coin.symbol }}</span>
+                            </td>
+                            <td>${{ "{:,.2f}".format(coin.current_price) }}</td>
+                            <td class="{{ 'text-success' if coin.price_change_percentage_24h > 0 else 'text-danger' }}">
+                                {{ "{:+.2f}%".format(coin.price_change_percentage_24h) }}
+                            </td>
+                            <td>${{ "{:,.0f}".format(coin.market_cap) }}</td>
+                            <td>
+                                {% if current_user.is_authenticated %}
+                                <button class="btn btn-sm btn-outline-primary add-watchlist" 
+                                        data-id="{{ coin.id }}" 
+                                        data-symbol="{{ coin.symbol }}" 
+                                        data-name="{{ coin.name }}">
+                                    Add to Watchlist
+                                </button>
+                                {% else %}
+                                <a href="{{ url_for('main.login') }}" class="btn btn-sm btn-outline-secondary">Login to track</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
